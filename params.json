@@ -1,0 +1,30 @@
+{
+  "era5_data_path": "/root/autodl-tmp/data.nc4",
+  "processed_data_dir": "/root/autodl-tmp/processed",
+  "model_save_path": "best_model.pth",
+  
+  "era5_variables": [
+    "u10", 
+    "v10",
+    "t2m",
+    "sp",
+    "msl"
+  ],
+  "target_variable": "tp",
+
+  "input_steps": 6,
+  "prediction_window_hours": 2,
+  "time_resolution_minutes": 60,
+
+  "in_channels": 8,
+  "patch_size": 56,
+
+  "base_ch": 32,
+  "batch_size": 16,
+  "epochs": 50,
+  "lr": 1e-3,
+  "num_workers": 8,
+
+  "loss_thresholds_norm": [0.3, 0.6, 0.8], 
+  "loss_weights": [1, 5, 20, 50]
+}
